@@ -120,10 +120,11 @@ h2{margin-bottom:6px} h3{margin:16px 0 10px}
 
 <script>
 const LS='chandV2';
-let state=JSON.parse(localStorage.getItem(LS)||'null')||{watch:['price_dollar_rl','price_eur','geram18','sekee','price_aed','usdt_calc','price_iqd','oil_brent'],widget:['price_dollar_rl','price_eur','geram18'],unit:'toman',theme:'dark'};
+let state=JSON.parse(localStorage.getItem(LS)||'null')||{watch:['price_dollar_rl','price_eur','geram18','mesghal18','sekee','price_aed','usdt_calc','price_iqd','oil_brent'],widget:['price_dollar_rl','price_eur','geram18'],unit:'toman',theme:'dark'};
 try{if(window.AndroidBridge){const w=window.AndroidBridge.getWidget(); if(w) state.widget=w.split(',').filter(Boolean);}}catch(e){}
+if(!state.m18){state.m18=1;if(state.watch.indexOf('mesghal18')<0){const i=state.watch.indexOf('geram18');state.watch.splice(i>=0?i+1:state.watch.length,0,'mesghal18')}localStorage.setItem(LS,JSON.stringify(state))}
 function save(){localStorage.setItem(LS,JSON.stringify(state)); try{if(window.AndroidBridge) window.AndroidBridge.saveWidget(state.widget.join(','));}catch(e){}}
-const NAMES={price_dollar_rl:['دلار','🇺🇸','currency'],price_eur:['یورو','🇪🇺','currency'],price_aed:['درهم امارات','🇦🇪','currency'],price_gbp:['پوند انگلیس','🇬🇧','currency'],price_try:['لیر ترکیه','🇹🇷','currency'],price_iqd:['دینار عراق','🇮🇶','currency'],price_sar:['ریال عربستان','🇸🇦','currency'],price_qar:['ریال قطر','🇶🇦','currency'],price_cad:['دلار کانادا','🇨🇦','currency'],price_aud:['دلار استرالیا','🇦🇺','currency'],price_chf:['فرانک سوئیس','🇨🇭','currency'],price_cny:['یوان چین','🇨🇳','currency'],price_jpy:['ین ژاپن','🇯🇵','currency'],price_krw:['وون کره','🇰🇷','currency'],price_inr:['روپیه هند','🇮🇳','currency'],price_rub:['روبل روسیه','🇷🇺','currency'],price_kwd:['دینار کویت','🇰🇼','currency'],price_omr:['ریال عمان','🇴🇲','currency'],price_bhd:['دینار بحرین','🇧🇭','currency'],price_afn:['افغانی','🇦🇫','currency'],price_azn:['منات آذربایجان','🇦🇿','currency'],price_gel:['لاری گرجستان','🇬🇪','currency'],price_amd:['درام ارمنستان','🇦🇲','currency'],geram18:['طلای ۱۸ عیار','🪙','gold'],geram24:['طلای ۲۴ عیار','🪙','gold'],mesghal:['طلای آبشده','🫙','gold'],sekee:['سکه امامی','🪙','gold'],sekeb:['سکه بهار آزادی','🪙','gold'],nim:['نیم سکه','🪙','gold'],rob:['ربع سکه','🪙','gold'],gerami:['سکه گرمی','🪙','gold'],ons:['انس جهانی طلا','🌍','gold'],silver_999:['نقره ۹۹۹','🥈','gold'],oil_brent:['نفت برنت','🛢️','oil'],oil:['نفت (WTI)','🛢️','oil'],usdt_calc:['تتر (USDT)','₮','crypto'],btc_calc:['بیت‌کوین','₿','crypto'],eth_calc:['اتریوم','Ξ','crypto']};
+const NAMES={price_dollar_rl:['دلار','🇺🇸','currency'],price_eur:['یورو','🇪🇺','currency'],price_aed:['درهم امارات','🇦🇪','currency'],price_gbp:['پوند انگلیس','🇬🇧','currency'],price_try:['لیر ترکیه','🇹🇷','currency'],price_iqd:['دینار عراق','🇮🇶','currency'],price_sar:['ریال عربستان','🇸🇦','currency'],price_qar:['ریال قطر','🇶🇦','currency'],price_cad:['دلار کانادا','🇨🇦','currency'],price_aud:['دلار استرالیا','🇦🇺','currency'],price_chf:['فرانک سوئیس','🇨🇭','currency'],price_cny:['یوان چین','🇨🇳','currency'],price_jpy:['ین ژاپن','🇯🇵','currency'],price_krw:['وون کره','🇰🇷','currency'],price_inr:['روپیه هند','🇮🇳','currency'],price_rub:['روبل روسیه','🇷🇺','currency'],price_kwd:['دینار کویت','🇰🇼','currency'],price_omr:['ریال عمان','🇴🇲','currency'],price_bhd:['دینار بحرین','🇧🇭','currency'],price_afn:['افغانی','🇦🇫','currency'],price_azn:['منات آذربایجان','🇦🇿','currency'],price_gel:['لاری گرجستان','🇬🇪','currency'],price_amd:['درام ارمنستان','🇦🇲','currency'],geram18:['طلای ۱۸ عیار','🪙','gold'],mesghal18:['مثقال طلای ۱۸ عیار','🪙','gold'],geram24:['طلای ۲۴ عیار','🪙','gold'],mesghal:['طلای آبشده','🫙','gold'],sekee:['سکه امامی','🪙','gold'],sekeb:['سکه بهار آزادی','🪙','gold'],nim:['نیم سکه','🪙','gold'],rob:['ربع سکه','🪙','gold'],gerami:['سکه گرمی','🪙','gold'],ons:['انس جهانی طلا','🌍','gold'],silver_999:['نقره ۹۹۹','🥈','gold'],oil_brent:['نفت برنت','🛢️','oil'],oil:['نفت (WTI)','🛢️','oil'],usdt_calc:['تتر (USDT)','₮','crypto'],btc_calc:['بیت‌کوین','₿','crypto'],eth_calc:['اتریوم','Ξ','crypto']};
 let feed=null, globalPrices={}, cat='all';
 const faNum=n=>Number(n).toLocaleString('fa-IR');
 function parseNum(s){return parseFloat(String(s).replace(/,/g,'').trim())||0}
@@ -134,6 +135,13 @@ function itemData(key){
    const usd=globalPrices[sym]; const dlr=feed&&feed.current&&feed.current.price_dollar_rl?parseNum(feed.current.price_dollar_rl.p):null;
    if(!usd||!dlr)return null;
    return {key,name:NAMES[key][0],icon:NAMES[key][1],cat:NAMES[key][2],price:usd*dlr/10,unit:'toman',dp:null,time:'محاسبه زنده',stale:false,high:null,low:null};
+ }
+ if(key==='mesghal18'){
+   // TGJU has no direct 18k mithqal key: 1 mithqal = 4.608 g, so price = 18k gram x 4.608 (same % change as the gram).
+   const g=feed&&feed.current?feed.current.geram18:null; if(!g)return null;
+   const M=4.608, rial=parseNum(g.p)*M;
+   const ts=g.ts?new Date(g.ts.replace(' ','T')):null;
+   return {key,name:NAMES[key][0],icon:NAMES[key][1],cat:'gold',price:state.unit==='toman'?rial/10:rial,unit:state.unit==='toman'?'toman':'rial',dp:g.dp,time:g.t_en||'',stale:ts?(Date.now()-ts.getTime()>2*24*3600*1000):false,high:g.h?String(Math.round(parseNum(g.h)*M)):null,low:g.l?String(Math.round(parseNum(g.l)*M)):null};
  }
  const e=feed&&feed.current?feed.current[key]:null; if(!e)return null;
  const rial=parseNum(e.p);
